@@ -1,0 +1,17 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from logs import log
+class Play_station:
+    @log
+    def __init__(self, file_name):
+        self.file_name = file_name
+        self.df = pd.read_csv(file_name)
+        
+    def plot_country_distribution(self):
+        country_counts = self.df['country'].value_counts()
+
+        plt.figure(figsize=(8, 8))
+        plt.pie(country_counts, labels=country_counts.index, autopct='%1.1f%%', startangle=90, colors=plt.cm.Paired.colors)
+        plt.title('Количество игроков PS')
+        plt.axis('equal')  
+        plt.show()
